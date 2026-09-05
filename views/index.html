@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Results</title>
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Results</h1>
+
+        <form action="/results" method="GET">
+
+            <label for="hallTicketNumber">
+                Hall Ticket Number
+            </label>
+
+            <input type="text" id="hallTicketNumber" name="hallTicketNumber"
+                placeholder="Enter 6-character hall ticket number" maxlength="8" required>
+
+            <button type="submit">
+                Fetch Results
+            </button>
+
+        </form>
+
+        <a href="/add-student" class="add-student-link">
+            Add Student
+        </a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const message = params.get("success");
+
+        if (message) {
+            alert(message);
+        }
+    </script>
+</body>
+
+</html>
